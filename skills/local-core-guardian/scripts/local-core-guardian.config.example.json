@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "name": "example-gui-app",
+      "displayName": "Example GUI App",
+      "enabled": true,
+      "autoStart": true,
+      "remoteRestart": true,
+      "checks": [
+        {
+          "kind": "process",
+          "processName": "ExampleApp.exe",
+          "executablePath": "C:\\Tools\\ExampleApp\\ExampleApp.exe",
+          "minCount": 1
+        }
+      ],
+      "start": {
+        "kind": "process",
+        "filePath": "C:\\Tools\\ExampleApp\\ExampleApp.exe",
+        "workingDirectory": "C:\\Tools\\ExampleApp"
+      }
+    },
+    {
+      "name": "example-cli",
+      "displayName": "Example CLI",
+      "enabled": true,
+      "autoStart": false,
+      "remoteRestart": false,
+      "checks": [
+        {
+          "kind": "file-exists",
+          "paths": [
+            "C:\\Tools\\ExampleCli\\example.cmd",
+            "C:\\Users\\Public\\.example-cli"
+          ]
+        },
+        {
+          "kind": "command",
+          "command": "C:\\Tools\\ExampleCli\\example.cmd",
+          "arguments": ["--version"],
+          "expectedExitCode": 0,
+          "outputRegex": "Example CLI"
+        }
+      ]
+    },
+    {
+      "name": "example-proxy",
+      "displayName": "Example Proxy",
+      "enabled": false,
+      "autoStart": true,
+      "remoteRestart": false,
+      "checks": [
+        {
+          "kind": "process",
+          "processName": "example-proxy.exe",
+          "minCount": 1
+        },
+        {
+          "kind": "tcp-listener",
+          "ports": [7890]
+        }
+      ],
+      "start": {
+        "kind": "process",
+        "filePath": "C:\\Tools\\ExampleProxy\\example-proxy.exe",
+        "workingDirectory": "C:\\Tools\\ExampleProxy"
+      }
+    }
+  ]
+}

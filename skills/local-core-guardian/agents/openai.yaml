@@ -1,0 +1,6 @@
+interface:
+  display_name: "Local Core Guardian"
+  short_description: "Modular Windows guardian for local tools"
+  default_prompt: "Use $local-core-guardian to create a modular Windows guardian with safe health checks, auto-start guardrails, and remote restart allowlists."
+policy:
+  allow_implicit_invocation: true
